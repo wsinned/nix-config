@@ -34,6 +34,9 @@
     enable = true;
     defaultApplications = {
       "inode/directory" = [ "io.github.lgse.Strata.desktop" ];
+      "text/html" = [ "firefox.desktop" ];
+      "x-scheme-handler/http" = [ "firefox.desktop" ];
+      "x-scheme-handler/https" = [ "firefox.desktop" ];
       "x-scheme-handler/trash" = [ "io.github.lgse.Strata.desktop" ];
     };
   };
