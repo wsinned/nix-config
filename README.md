@@ -26,6 +26,9 @@ On Apollo, Strata is the default application for opening folders and trash
 through XDG desktop associations. The shared Niri `Mod+E` shortcut is managed
 in `tech-notes` and currently launches Nautilus directly.
 
+Apollo runs the Nix daemon and its builds in the idle I/O scheduling class so
+foreground disk requests get priority during rebuilds.
+
 The Syncthing and ChatGPT Community modules are separate from the host so they
 can be imported by another machine later. Syncthing's web interface listens
 only on `127.0.0.1:8384`; its standard transfer and local-discovery ports are
