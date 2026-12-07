@@ -1,6 +1,8 @@
 { lib, pkgs, ... }:
 
 {
+  nix.daemonIOSchedClass = "idle";
+
   zramSwap = {
     enable = true;
     memoryPercent = 25;
