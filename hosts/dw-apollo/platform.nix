@@ -2,6 +2,8 @@
 
 {
   nix.daemonIOSchedClass = "idle";
+  systemd.services.nix-daemon.serviceConfig.IOWriteBandwidthMax =
+    "/dev/disk/by-path/pci-0000:00:17.0-ata-3 20M";
 
   zramSwap = {
     enable = true;

@@ -28,6 +28,8 @@ in `tech-notes` and currently launches Nautilus directly.
 
 Apollo runs the Nix daemon and its builds in the idle I/O scheduling class so
 foreground disk requests get priority during rebuilds.
+It also caps their writes to the internal SSD at 20 MB/s to keep the desktop
+responsive during write-heavy builds.
 
 The Syncthing and ChatGPT Community modules are separate from the host so they
 can be imported by another machine later. Syncthing's web interface listens
