@@ -22,6 +22,7 @@
       "geekbench"
       "obsidian"
       "discord"
+      "discord-unwrapped"
       "steam"
       "steam-unwrapped"
     ];
