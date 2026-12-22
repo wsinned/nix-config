@@ -1,6 +1,6 @@
 # nix-config
 
-NixOS 26.05 configuration for `dw-apollo` and `dw-dell-01`, using Niri on
+NixOS 26.11 configuration for `dw-apollo` and `dw-dell-01`, using Niri on
 Wayland and Home Manager for the shared user environment.
 
 ## Hosts and modules
