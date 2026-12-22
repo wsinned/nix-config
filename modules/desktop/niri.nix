@@ -8,14 +8,15 @@
   services.greetd = {
     enable = true;
     settings.default_session = {
-      command = ''
-        ${pkgs.tuigreet}/bin/tuigreet \
-          --time \
-          --remember \
-          --cmd ${pkgs.niri}/bin/niri-session \
-          --asterisks \
-          --theme 'border=green;text=white;prompt=green;time=yellow;action=yellow;button=green;container=black;input=white'
-      '';
+      # Keep the command on one line in the generated greetd config.
+      command = builtins.concatStringsSep " " [
+        "${pkgs.tuigreet}/bin/tuigreet"
+        "--time"
+        "--remember"
+        "--cmd ${pkgs.niri}/bin/niri-session"
+        "--asterisks"
+        "--theme 'border=green;text=white;prompt=green;time=yellow;action=yellow;button=green;container=black;input=white'"
+      ];
 
       user = "greeter";
     };

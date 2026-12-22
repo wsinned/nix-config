@@ -14,3 +14,11 @@ jobs:
       - uses: DeterminateSystems/nix-installer-action@v19
       - run: nix flake check
       - run: nix eval .#nixosConfigurations.dw-dell-01.config.system.build.toplevel.drvPath
+      - name: Check greetd session commands
+        run: |
+          nix eval --json .#nixosConfigurations --apply '
+            builtins.mapAttrs (name: host:
+              let command = host.config.services.greetd.settings.default_session.command;
+              in if builtins.match "[^\r\n]+" command != null then true
+              else throw "${name}: greetd session command must be on a single line"
+            )'
